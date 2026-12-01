@@ -1,6 +1,6 @@
 {
- "version": "2.0.65",
- "url": "https://github.com/patches2367/TrainingsplanApp-release/releases/download/v2.0.65/trainingsplan.apk",
+ "version": "2.0.66",
+ "url": "https://github.com/patches2367/TrainingsplanApp-release/releases/download/v2.0.66/trainingsplan.apk",
  "notes": "Neu: Auf „Heute“ steht jetzt die beste Uhrzeit für jede Einheit und bei mehreren Einheiten die empfohlene Reihenfolge (wichtigste zuerst, Rad vor Lauf bei Koppel, Kraft nach Ausdauer). Davor: Schlaf als Std:Min, Experimentell-Tab mit Garmin-Daten.",
  "notesEn": "New: “Today” now shows the best time for each session and, with several sessions, the recommended order (most important first, bike before run for bricks, strength after endurance). Before: sleep as h:mm, Experimental tab with Garmin data."
 }
