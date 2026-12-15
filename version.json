@@ -1,6 +1,11 @@
 {
- "version": "2.0.66",
- "url": "https://github.com/patches2367/TrainingsplanApp-release/releases/download/v2.0.66/trainingsplan.apk",
- "notes": "Neu: Auf „Heute“ steht jetzt die beste Uhrzeit für jede Einheit und bei mehreren Einheiten die empfohlene Reihenfolge (wichtigste zuerst, Rad vor Lauf bei Koppel, Kraft nach Ausdauer). Davor: Schlaf als Std:Min, Experimentell-Tab mit Garmin-Daten.",
- "notesEn": "New: “Today” now shows the best time for each session and, with several sessions, the recommended order (most important first, bike before run for bricks, strength after endurance). Before: sleep as h:mm, Experimental tab with Garmin data."
+ "version": "2.0.67",
+ "url": "https://github.com/patches2367/TrainingsplanApp-release/releases/download/v2.0.67/trainingsplan.apk",
+ "notes": "Neu: Wochenreview (sonntags), tägliche Routine mit XP, Zone-2-Minuten und 90-Tage-Trends, Klausurphasen (kürzerer Plan), Rückfrage bei ausgelassenen Einheiten, Schienbein-Prehab, Skill-Tests mit Termin, Backyard-Rundenplan, „Warum steht das heute so?“, neue Erinnerungen (Morgen-Report, beste Uhrzeit, Runterfahren, Review) und ein experimentelles Web-Update ohne APK. Dazu XP und Level, Fokus-Wirkung auf den Plan und das neue Design.",
+ "notesEn": "New: weekly review (Sundays), daily routine with XP, zone 2 minutes and 90-day trends, exam periods (shorter plan), check-in after missed sessions, shin prehab, scheduled skill tests, backyard lap plan, “Why is today planned like this?”, new reminders (morning report, best time, wind down, review) and an experimental web update without APK. Plus XP and levels, focus changing the plan and the new design.",
+ "web": {
+  "path": "web/index.html",
+  "sha256": "61a1ba35440f55907b00c7f04e7825b01859eeef3411fe7cfc00610030a0f104",
+  "native": 1
+ }
 }
