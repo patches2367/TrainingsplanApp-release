@@ -1,11 +1,11 @@
 {
- "version": "2.0.67",
- "url": "https://github.com/patches2367/TrainingsplanApp-release/releases/download/v2.0.67/trainingsplan.apk",
- "notes": "Neu: Wochenreview (sonntags), tägliche Routine mit XP, Zone-2-Minuten und 90-Tage-Trends, Klausurphasen (kürzerer Plan), Rückfrage bei ausgelassenen Einheiten, Schienbein-Prehab, Skill-Tests mit Termin, Backyard-Rundenplan, „Warum steht das heute so?“, neue Erinnerungen (Morgen-Report, beste Uhrzeit, Runterfahren, Review) und ein experimentelles Web-Update ohne APK. Dazu XP und Level, Fokus-Wirkung auf den Plan und das neue Design.",
- "notesEn": "New: weekly review (Sundays), daily routine with XP, zone 2 minutes and 90-day trends, exam periods (shorter plan), check-in after missed sessions, shin prehab, scheduled skill tests, backyard lap plan, “Why is today planned like this?”, new reminders (morning report, best time, wind down, review) and an experimental web update without APK. Plus XP and levels, focus changing the plan and the new design.",
+ "version": "2.0.68",
+ "url": "https://github.com/patches2367/TrainingsplanApp-release/releases/download/v2.0.68/trainingsplan.apk",
+ "notes": "Neu: Startseite mit Erholungs-Ring und Schlaf-, HRV- und Ruhepuls-Kacheln, Trainingsseite als Zeitleiste mit Uhrzeiten, Trainer-Hinweise mit Knöpfen unter dem Text und eine ruhigere Kopfzeile. Das alte Farbdesign wird einmalig auf Standard zurückgesetzt.",
+ "notesEn": "New: start page with recovery ring and sleep, HRV and resting HR tiles, training page as a timeline with times, coach hints with buttons below the text and a calmer header. Your old colour skin is reset to default once.",
  "web": {
   "path": "web/index.html",
-  "sha256": "61a1ba35440f55907b00c7f04e7825b01859eeef3411fe7cfc00610030a0f104",
+  "sha256": "35e1d5c5a9fbde09f2421be2e40072a57fa953111911b742274f05e096532e91",
   "native": 1
  }
 }

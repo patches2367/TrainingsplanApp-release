@@ -576,6 +576,53 @@ nav.tabs button svg{display:block;width:22px;height:22px}
 .badge{padding:9px 12px;border-radius:12px;background:var(--surface2);color:var(--muted);font-size:14px}
 .badge.on{color:var(--fg);box-shadow:inset 3px 0 0 var(--ok)} .badge.on span{color:var(--warn)}
 
+/* ===== Hub 3.2: Startseite (Erholung) und Trainingsseite (Zeitleiste) ===== */
+:root{ --bg:#f4f1ea; --surface:#ffffff; --surface2:#ece8dd; --line:#e3ded3; --muted:#5d6670; --accent:#0f766e; --accent-fg:#ffffff; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --accent:#3fc5b4; --accent-fg:#06201c; } }
+:root[data-theme="dark"]{ --accent:#3fc5b4; --accent-fg:#06201c; }
+/* Skins dürfen die neue Leiste nicht grün einfärben */
+:root[data-skin] nav.tabs{background:var(--surface);display:flex;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+:root[data-skin] nav.tabs button{min-height:0;font-size:11.5px;letter-spacing:0;text-transform:none;color:var(--muted);background:none;border-radius:12px;flex:1}
+:root[data-skin] nav.tabs button[aria-current="page"]{background:none;color:var(--accent)}
+:root[data-skin] .card,:root[data-skin] .banner{border:0;box-shadow:none;border-radius:18px;background:var(--surface)}
+:root[data-skin] .banner{background:var(--surface2)}
+/* Kopfzeile ruhig */
+.top{flex-wrap:nowrap;align-items:center;padding-block:12px 4px}
+.top .count{display:none}
+.top .stack{margin-left:auto;flex-direction:row;align-items:center}
+.top h1{font-size:14px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
+/* Trainer-Hinweise: Text volle Breite, Knöpfe darunter */
+.advice{flex-wrap:wrap;align-items:flex-start}
+.advice>span{flex:1 1 100%;min-width:0;line-height:1.5}
+.advice .abtn{display:flex;flex-wrap:wrap;gap:8px}
+.advice .btn{min-height:44px}
+/* Startseite */
+.hero h1{font-size:30px;letter-spacing:-.025em}
+.recbig{display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 18px 20px;border-radius:28px}
+.ringw{position:relative;width:176px;height:176px}
+.ringn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringn span{font-family:var(--font-d);font-size:54px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.ringn small{font-size:13px;color:var(--muted);margin-top:2px}
+.recbig .lvl{font-size:20px;margin-top:6px}
+.vts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vt{background:var(--surface);border-radius:18px;padding:14px 12px;min-width:0}
+.vt .eyebrow{font-size:11px;color:var(--muted)}
+.vtv{font-size:22px;margin-top:4px;line-height:1.2}
+/* Trainingsseite: Zeitleiste */
+.weeknav h2{font-size:24px;letter-spacing:-.025em}
+.dayhead{margin-top:8px}
+.tl{display:flex;flex-direction:column;gap:8px}
+.tlr{display:flex;gap:12px;align-items:flex-start}
+.tlt{flex:none;width:44px;padding-top:14px;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.tlc{flex:1;min-width:0}
+.tlnow{display:flex;align-items:center;gap:12px;color:var(--accent);font-size:12px;font-weight:700}
+.tlnow span{width:44px;font-variant-numeric:tabular-nums}
+.tlnow i{flex:1;height:2px;background:var(--accent);border-radius:2px}
+.tlnow b{letter-spacing:.1em;font-size:11px}
+.tlc .sess{box-shadow:none;border-radius:16px;background:var(--surface2)}
+.tlc.next .sess>summary{background:var(--fg);color:var(--bg);border-radius:16px}
+.tlc.next .sess>summary *{color:inherit}
+
 </style>
 <div id="app"></div>
 <script>
@@ -693,6 +740,7 @@ function load(){ const reg=regGet(); KEY=keyFor(reg.active);
   try{ let r=localStorage.getItem(KEY)||(reg.active==='default'?localStorage.getItem('tp-triathlon-v2'):null); if(r){ const o=JSON.parse(r); S={...S,...o,ui:{...S.ui,...(o.ui||{})},view:{tab:'heute',week:null,open:{}}};
   if(S.profile){ S.profile={...defaults(),...S.profile}; if(!Array.isArray(S.profile.races)) S.profile.races=[]; } } }catch(e){}
   normalizeState();
+  if(!S.ui.skin32){ S.ui.skin32=1; if(S.ui.skin&&S.ui.skin!=='classic') S.ui.skin='classic'; }
   LANG=S.ui.lang; applyTheme(); }
 let _ADC=null, _NOADAPT=0;
 function save(){ _ADC=null; GAMI_C=null; try{ const o={}; PERSIST.forEach(k=>o[k]=S[k]); localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){}
@@ -1300,17 +1348,24 @@ function weekSummary(w){
     <div><div class="eyebrow">${tr('Bisher erledigt','Done so far')}</div><div class="num" style="font-size:28px">${fmtHM(dv)} · ${DB[2]}</div></div></div>
     <div class="bar" style="margin-top:10px" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
     ${w.c.capped?`<div class="small muted" style="margin-top:6px">${tr(`Umfang auf dein Wochenbudget (${S.profile.weekHours} h Ausdauer) begrenzt.`,`Volume capped to your weekly budget (${S.profile.weekHours} h endurance).`)}</div>`:''}</div>`; }
+function dtStarts(ds,isToday){ const out={}; try{ const items=(ds||[]).filter(x=>DT_TYPES.includes(x.type)&&!x.skipped).map(dtInfo); if(!items.length) return out;
+  const wake=dtMin((isToday&&typeof hLog==='function'&&hLog(todayKey()).wake)||S.ui.wake)??420; let bed=dtMin(S.ui.bed)??1380; if(bed<=wake) bed+=1440; let end=0;
+  dtOrder(items).forEach(b=>{ const w=dtWindow(b.brick?'hard':b.items[0].cls,wake,bed); let st=w[0]; if(st<end+60) st=end+90; const dur=b.items.map(y=>y.s.min||0).reduce((a,c)=>a+c,0); end=st+dur; b.items.forEach(y=>{ out[y.s.id]=st; }); }); }catch(e){} return out; }
 function dayBlock(w,i,open){
-  const d=addD(w.mon,i), isT=fmtD(d)===fmtD(new Date());
-  return `<section class="day"><div class="dayhead ${isT?'today':''}"><span class="dn">${DOWS()[i]}</span><span class="muted">${shortD(d)}</span>${isT?`<span class="chip" style="--c:var(--accent)">${tr('Heute','Today')}</span>`:''}</div>
-    ${w.days[i].map(s=>sessCard(s,open)).join('')}</section>`; }
+  const d=addD(w.mon,i), isT=fmtD(d)===fmtD(new Date()), ds=w.days[i], T=dtStarts(ds,isT), nowM=new Date().getHours()*60+new Date().getMinutes();
+  const list=ds.map((s,k)=>({s,k,t:T[s.id]})); list.sort((a,b)=>(a.t==null?1e9:a.t)-(b.t==null?1e9:b.t)||a.k-b.k);
+  const nxt=isT?list.find(x=>x.t!=null&&!x.s.skipped&&!S.done[x.s.id]?.done&&!actsFor(x.s.date,x.s.type).length):null; let nl=false; const rows=[];
+  list.forEach(x=>{ if(isT&&!nl&&x.t!=null&&x.t>nowM){ nl=true; rows.push(`<div class="tlnow"><span>${dtClock(nowM)}</span><i></i><b>${tr('JETZT','NOW')}</b></div>`); }
+    rows.push(`<div class="tlr"><span class="tlt">${x.t!=null?dtClock(x.t):''}</span><div class="tlc${nxt&&nxt.s===x.s?' next':''}">${sessCard(x.s,open)}</div></div>`); });
+  if(isT&&!nl&&list.some(x=>x.t!=null)) rows.push(`<div class="tlnow"><span>${dtClock(nowM)}</span><i></i><b>${tr('JETZT','NOW')}</b></div>`);
+  return `<section class="day"><div class="dayhead ${isT?'today':''}"><span class="dn">${DOWS()[i]}</span><span class="muted">${shortD(d)}</span>${isT?`<span class="chip" style="--c:var(--accent)">${tr('Heute','Today')}</span>`:''}</div><div class="tl">${rows.join('')}</div></section>`; }
 function viewHeute(){
   const now=new Date(), mon=monOf(now), w=weekPlan(mon), i=(now.getDay()+6)%7;
-  return `<div class="stack">${hubStartHead()}${coachStrip('heute',{ds:w.days[i]})}${phaseBadge(w.c)}${levelBanner(w.c)}${easeBanner(w.days[i],w.c)}${healthBanner()}${prBanner()}${bbCard()}
-    <div class="card${qhc('tr')}${QH_ON()?' qhp':''}" style="border-left:6px solid ${phVar(w.c.ph.id)}">${qh('phase','tr')}<div class="eyebrow">${tr('Fokus dieser Phase','Focus of this phase')}</div><div style="margin-top:4px"><b>${esc(w.c.ph.focus)}.</b> ${esc(w.c.ph.desc)}</div></div>
-    <div class="row"><span class="small muted">${tr('Routine starten:','Start a routine:')}</span>${planSport(S.profile)==='str'?`<button class="btn" data-routine="warmstr">${tr('Warm-up Kraft','Strength warm-up')}</button>`:`<button class="btn" data-routine="warmrun">${tr('Warm-up Lauf','Run warm-up')}</button><button class="btn" data-routine="warmswim">${tr('Warm-up Schwimmen','Swim warm-up')}</button>`}<button class="btn" data-routine="cooldown">Cool-down</button></div>
-    <h2>${tr('Heute','Today')}</h2>${shortToday(w.days[i])}${typeof dayTimeCard==='function'?dayTimeCard(w.days[i]):''}${w.days[i].map(s=>sessCard(s,false)).join('')}
-    ${i<6?`<div class="eyebrow">${tr('Morgen','Tomorrow')} · ${DOWL()[i+1]}</div>${w.days[i+1].map(s=>sessCard(s,false)).join('')}`:''}${nutriCard()}</div>`; }
+  return `<div class="stack">${hubStartHead()}${coachStrip('heute',{ds:w.days[i]})}${levelBanner(w.c)}${easeBanner(w.days[i],w.c)}${healthBanner()}
+    <div class="eyebrow" style="margin-top:6px">${tr('Heute geplant','Planned today')}</div>${shortToday(w.days[i])}${w.days[i].map(s=>sessCard(s,false)).join('')}${typeof dayTimeCard==='function'?dayTimeCard(w.days[i]):''}
+    ${i<6?`<div class="eyebrow" style="margin-top:6px">${tr('Morgen','Tomorrow')} · ${DOWL()[i+1]}</div>${w.days[i+1].map(s=>sessCard(s,false)).join('')}`:''}
+    ${reviewCard()}${whyCard()}${prBanner()}${routineCard()}${gamiCard()}${hubTrendTiles()}${phaseBadge(w.c)}${bbCard()}${nutriCard()}
+    <div class="row"><span class="small muted">${tr('Routine starten:','Start a routine:')}</span>${planSport(S.profile)==='str'?`<button class="btn" data-routine="warmstr">${tr('Warm-up Kraft','Strength warm-up')}</button>`:`<button class="btn" data-routine="warmrun">${tr('Warm-up Lauf','Run warm-up')}</button><button class="btn" data-routine="warmswim">${tr('Warm-up Schwimmen','Swim warm-up')}</button>`}<button class="btn" data-routine="cooldown">Cool-down</button></div></div>`; }
 function viewWoche(){
   const mon=S.view.week?parseD(S.view.week):monOf(new Date()); const w=weekPlan(mon); const cur=fmtD(mon)===fmtD(monOf(new Date()));
   return `<div class="stack"><div class="weeknav"><button class="btn" data-week="-7" aria-label="${tr('Vorige Woche','Previous week')}">←</button>
@@ -3210,14 +3265,24 @@ function trainerAdvice(){ const out=[]; if(!S.profile) return out; const d=today
   const rd=typeof skillReady==='function'?skillReady():[]; if(rd.length) out.push({lvl:'ok',t:tr(`Skill bereit: ${rd.map(o=>tr(o.sk.de,o.sk.en)).join(', ')} – du kannst die nächste Stufe probieren (Tab Ziele).`,`Skill ready: ${rd.map(o=>tr(o.sk.de,o.sk.en)).join(', ')} – try the next level (Goals tab).`)});
   return out; }
 function trainerCard(){ const A=trainerAdvice(); if(!A.length) return '';
-  return `<div class="card stack trainer"><div class="eyebrow">${tr('Dein Trainer','Your coach')}</div>${A.slice(0,3).map(a=>`<div class="advice ${a.lvl}"><span>${esc(a.t)}</span>${a.act?`<button class="btn" data-ease="${a.act[1]}">${esc(a.act[2])}</button>`:''}${(a.btns||[]).map(b=>`<button class="btn" data-x="${b[0]}" data-v="${b[1]}">${esc(b[2])}</button>`).join('')}</div>`).join('')}</div>`; }
+  return `<div class="card stack trainer"><div class="eyebrow">${tr('Dein Trainer','Your coach')}</div>${A.slice(0,3).map(a=>`<div class="advice ${a.lvl}"><span>${esc(a.t)}</span>${(a.act||(a.btns||[]).length)?`<div class="abtn">${a.act?`<button class="btn" data-ease="${a.act[1]}">${esc(a.act[2])}</button>`:''}${(a.btns||[]).map(b=>`<button class="btn" data-x="${b[0]}" data-v="${b[1]}">${esc(b[2])}</button>`).join('')}</div>`:''}</div>`).join('')}</div>`; }
 const hubGreet=()=>{ const h=new Date().getHours(); return h<11?tr('Guten Morgen','Good morning'):h<17?tr('Hallo','Hello'):tr('Guten Abend','Good evening'); };
 
 /* ---------- Startseite ---------- */
+const hubHM=h=>{ const m=Math.round((+h||0)*60); return Math.floor(m/60)+':'+pad(m%60); };
+function recBig(){ const d=todayKey(), r=recScore(d); if(!r) return '';
+  const lv=r.score>=75?[tr('Grünes Licht','Green light'),tr('Eine harte Einheit ist heute drin.','A hard session is fine today.')]:r.score>=50?[tr('Normal','Normal'),tr('Training wie geplant, ohne Extra.','Training as planned, no extras.')]:[tr('Eher locker','Take it easy'),tr('Heute lieber locker oder kürzer, harte Einheit verschieben.','Go easy or shorter today and move the hard session.')];
+  const R=70,C=2*Math.PI*R, col=r.score>=50?'--accent':'--warn';
+  return `<div class="card recbig"><div class="ringw"><svg viewBox="0 0 176 176" width="176" height="176" role="img" aria-label="${tr('Erholung','Recovery')} ${r.score} ${tr('von 100','of 100')}"><circle cx="88" cy="88" r="${R}" fill="none" stroke="var(--surface2)" stroke-width="14"/><circle cx="88" cy="88" r="${R}" fill="none" stroke="var(${col})" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(C*r.score/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 88 88)"/></svg><div class="ringn"><span>${r.score}</span><small>${tr('von 100','of 100')}</small></div></div>
+    <b class="lvl">${lv[0]}</b><div class="small muted" style="text-align:center;max-width:300px">${lv[1]}</div><div class="small muted" style="text-align:center">${esc(r.parts.map(x=>x.t).join(' · '))}${r.sick?' · '+tr('Krankheit gemeldet','illness reported'):''}</div></div>`; }
+function vitalTiles(){ const e=(typeof hLog==='function'?hLog(todayKey()):null)||{}; const has=+e.sleep>0||+e.hrv>0||+e.rhr>0; if(!has) return '';
+  const T=(l,v,u,sub)=>`<div class="vt"><div class="eyebrow">${l}</div><div class="num vtv">${v}</div><div class="small muted">${u}${sub?' · '+sub:''}</div></div>`;
+  return `<div class="vts">${T(tr('Schlaf','Sleep'),+e.sleep>0?hubHM(e.sleep):'–',tr('Std.','h'),+e.sq>0?'Score '+Math.round(+e.sq):'')}${T('HRV',+e.hrv>0?Math.round(+e.hrv):'–','ms','')}${T(tr('Ruhepuls','Resting HR'),+e.rhr>0?Math.round(+e.rhr):'–','bpm','')}</div>`; }
 function hubStartHead(){ gamiInit(); const p=S.profile, f=hubFocus(); const nm=esc((p.name||'').split(' ')[0]); const d=todayKey(); const sf=sleepFeedback(d);
-  const rep=hasRep(d)||sf?'':`<div class="card row" style="justify-content:space-between"><div><b>${tr('Schlaf von letzter Nacht fehlt','Last night’s sleep is missing')}</b><div class="small muted">${tr('Garmin hat noch nichts geliefert. Trag es kurz selbst ein.','Garmin has not delivered yet. Enter it yourself.')}</div></div><button class="btn primary" data-tab="report">${tr('Eintragen','Enter')}</button></div>`;
-  const sleepCard=sf?`<div class="card stack"><div class="eyebrow">${tr('Letzte Nacht','Last night')}</div>${sf.lines.map(l=>`<div class="small">${esc(l)}</div>`).join('')}</div>`:'';
-  return `<div class="hero"><div class="eyebrow">${DOWL()[(new Date().getDay()+6)%7]}, ${fullD(new Date())} · ${esc(hubFocusName(f.main))}</div><h1>${hubGreet()}${nm?', '+nm:''}</h1></div>${rep}${recCard()}${sleepCard}${reviewCard()}${trainerCard()}${whyCard()}${routineCard()}${gamiCard()}${hubTrendTiles()}`; }
+  const race=parseD(p.raceDate), days=race?diffDays(race,new Date()):0;
+  const rep=hasRep(d)||sf||recScore(d)?'':`<div class="card stack" style="align-items:center;text-align:center;padding:26px 18px"><b>${tr('Schlaf von letzter Nacht fehlt','Last night’s sleep is missing')}</b><div class="small muted">${tr('Garmin hat noch nichts geliefert. Trag es kurz selbst ein, dann bekommst du deine Erholung.','Garmin has not delivered yet. Enter it yourself to get your recovery.')}</div><button class="btn primary" data-tab="report">${tr('Eintragen','Enter')}</button></div>`;
+  const sleepCard=sf&&!recScore(d)?`<div class="card stack"><div class="eyebrow">${tr('Letzte Nacht','Last night')}</div>${sf.lines.map(l=>`<div class="small">${esc(l)}</div>`).join('')}</div>`:'';
+  return `<div class="hero"><div class="eyebrow">${DOWL()[(new Date().getDay()+6)%7]}, ${fullD(new Date())}</div><h1>${hubGreet()}${nm?', '+nm:''}</h1>${days>0?`<div class="small muted">${days} ${tr('Tage bis zum Wettkampf','days to the race')} · ${esc(hubFocusName(f.main))}</div>`:''}</div>${rep}${recBig()}${sleepCard}${vitalTiles()}${trainerCard()}`; }
 
 /* ---------- Morgen-Report (Overlay beim ersten Öffnen des Tages) ---------- */
 function mrWanted(){ if(!S.profile||S.view.fresh||S.view.tab!=='heute') return false; const d=todayKey(); if(S.ui.mrDay===d) return false; return !!sleepFeedback(d); }
@@ -4061,8 +4126,8 @@ function trackCard(){ const d=S.ui.hrDev;
 /* ====================== V2.0: Update-Hinweis ====================== */
 /* Optional: Die App fragt (bei jedem Start) eine version.json ab, z. B. {"version":"2.1.0","url":"https://…/app.apk","notes":"…"}.
    Die Adresse trägst du in den Einstellungen ein. Installiert wird nie automatisch – du bekommst nur den Hinweis und den Download-Link. */
-const APP_REL='2.0.67';
-const WHATSNEW={"de": "Neu: Wochenreview (sonntags), tägliche Routine mit XP, Zone-2-Minuten und 90-Tage-Trends, Klausurphasen (kürzerer Plan), Rückfrage bei ausgelassenen Einheiten, Schienbein-Prehab, Skill-Tests mit Termin, Backyard-Rundenplan, „Warum steht das heute so?“, neue Erinnerungen (Morgen-Report, beste Uhrzeit, Runterfahren, Review) und ein experimentelles Web-Update ohne APK. Dazu XP und Level, Fokus-Wirkung auf den Plan und das neue Design.", "en": "New: weekly review (Sundays), daily routine with XP, zone 2 minutes and 90-day trends, exam periods (shorter plan), check-in after missed sessions, shin prehab, scheduled skill tests, backyard lap plan, “Why is today planned like this?”, new reminders (morning report, best time, wind down, review) and an experimental web update without APK. Plus XP and levels, focus changing the plan and the new design."};
+const APP_REL='2.0.68';
+const WHATSNEW={"de": "Neu: Startseite mit Erholungs-Ring und Schlaf-, HRV- und Ruhepuls-Kacheln, Trainingsseite als Zeitleiste mit Uhrzeiten, Trainer-Hinweise mit Knöpfen unter dem Text und eine ruhigere Kopfzeile. Das alte Farbdesign wird einmalig auf Standard zurückgesetzt.", "en": "New: start page with recovery ring and sleep, HRV and resting HR tiles, training page as a timeline with times, coach hints with buttons below the text and a calmer header. Your old colour skin is reset to default once."};
 let UPD_SESS=false, UPD_BUSY=false;
 const UPD_DEFAULT='https://raw.githubusercontent.com/patches2367/TrainingsplanApp-release/main/version.json';
 const verNum=v=>String(v||'').split('.').map(x=>parseInt(x,10)||0);
