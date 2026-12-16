@@ -1,11 +1,11 @@
 {
- "version": "2.0.68",
- "url": "https://github.com/patches2367/TrainingsplanApp-release/releases/download/v2.0.68/trainingsplan.apk",
- "notes": "Neu: Startseite mit Erholungs-Ring und Schlaf-, HRV- und Ruhepuls-Kacheln, Trainingsseite als Zeitleiste mit Uhrzeiten, Trainer-Hinweise mit Knöpfen unter dem Text und eine ruhigere Kopfzeile. Das alte Farbdesign wird einmalig auf Standard zurückgesetzt.",
- "notesEn": "New: start page with recovery ring and sleep, HRV and resting HR tiles, training page as a timeline with times, coach hints with buttons below the text and a calmer header. Your old colour skin is reset to default once.",
+ "version": "2.0.69",
+ "url": "https://github.com/patches2367/TrainingsplanApp-release/releases/download/v2.0.69/trainingsplan.apk",
+ "notes": "Neu: Aktivitäten-Tab (unter Training) mit Historie und Filter, Bestzeiten und Auszeichnungen für 400 m, 800 m, 1 km, 1 Meile, 5 km, 10 km, Halbmarathon und Marathon (aus Garmin-Strecken und passenden Läufen), ein neuer Wochenplaner mit Rückmeldung, ob die Woche passt, in Profil und Einrichtung, und ein neuer Einrichtungsschritt für Fokus, Aufstehzeit und Erinnerungen. Dazu ein einheitliches Aussehen für Mehr, Profil, Körper und Verlauf.",
+ "notesEn": "New: Activities tab (under Training) with history and filter, personal bests and awards for 400 m, 800 m, 1 km, 1 mile, 5 km, 10 km, half marathon and marathon (from Garmin routes and matching runs), a new weekly planner with feedback on whether the week works, in profile and setup, and a new setup step for focus, wake-up time and reminders. Plus a consistent look for More, profile, body and history.",
  "web": {
   "path": "web/index.html",
-  "sha256": "35e1d5c5a9fbde09f2421be2e40072a57fa953111911b742274f05e096532e91",
+  "sha256": "a7e9e7d77596a42bfa11d2a9f20969201fde9c4981ad236c3ee56ce6ae434fd8",
   "native": 1
  }
 }
